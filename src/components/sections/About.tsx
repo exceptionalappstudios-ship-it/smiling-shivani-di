@@ -12,7 +12,7 @@ const credentials = [
 export function About() {
   return (
     <section id="about" className="scroll-mt-20 py-20 md:py-32">
-      <Container className="grid items-center gap-14 md:grid-cols-[5fr_7fr] md:gap-20">
+      <Container className="flex flex-col items-center gap-14 text-center md:gap-16">
         <Parallax distance={80} className="relative mx-auto w-full max-w-sm">
           <img
             src={images.about}
@@ -27,11 +27,11 @@ export function About() {
             <p className="mt-1 text-xs font-semibold text-muted-foreground">Teaching since</p>
           </div>
         </Parallax>
-        <Reveal className="max-w-xl">
+        <Reveal className="max-w-2xl">
           <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             An architect who found her calling in teaching people to breathe, smile and grow
           </h2>
-          <SmileMark className="mt-3" />
+          <SmileMark className="mx-auto mt-3" />
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
             <p>
               Shivani is an architect by qualification. She became Art of Living faculty at a young age and has spent
@@ -43,7 +43,7 @@ export function About() {
               clear, confident orator, and a smile that spreads through the whole room.
             </p>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2">
+          <ul className="mt-8 flex flex-wrap justify-center gap-2">
             {credentials.map((c) => (
               <li key={c} className="leaf-xs bg-secondary px-4 py-2 text-sm text-secondary-foreground">
                 {c}

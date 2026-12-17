@@ -4,15 +4,24 @@ import { Menu, X } from 'lucide-react'
 import { navLinks } from '@/content/site'
 import { cn } from '@/lib/utils'
 
-// Lavender pill navigation, always at the top. Highlights the section on screen and gains a
-// shadow once the page has scrolled.
+// Lavender navigation bar. Hides while the visitor moves down the page (reading) and comes back on
+// any scroll up; always shown at the top of the page and while its menu is open. Highlights the
+// section on screen.
 export function StickyNav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      if (Math.abs(y - last) < 6) return
+      setHidden(y > last && y > 120)
+      last = y
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -31,8 +40,8 @@ export function StickyNav() {
   return (
     <motion.header
       initial={{ y: -90, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 30, delay: 0.2 }}
+      animate={hidden && !open ? { y: -110, opacity: 0 } : { y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 34 }}
       className="fixed inset-x-0 top-3 z-50 px-3 md:top-4"
     >
       <div

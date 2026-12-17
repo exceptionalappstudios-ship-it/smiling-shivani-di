@@ -39,9 +39,9 @@ export function Hero() {
       const scale = Math.max(1, Math.min((s.width * 0.62) / p.width, (s.height * 0.5) / p.height, 1.35))
       // The headline starts where the ring text was: right of the ring on wide screens, below it on phones.
       const ringR = (p.width / 2) * 1.34 * scale
-      const wide = s.width >= 1024
+      const wide = false // headline always sits below the portrait
       const startX = wide ? cx + ringR + h.width * 0.2 : cx
-      const startY = wide ? cy : cy + ringR * 0.9
+      const startY = wide ? cy : cy + ringR * 1.02
       setGeo({
         px: cx - (p.left + p.width / 2),
         py: cy - (p.top + p.height / 2),
@@ -69,15 +69,23 @@ export function Hero() {
   const ringOpacity = useTransform(p, [0, 0.3], [1, 0])
   const ringScale = useTransform(p, [0, 0.3], [1, 1.25])
 
-  // Headline: emerges from the portrait and lands in place.
-  const headX = useTransform(p, [0.12, 0.62], [geo.hx, 0])
-  const headY = useTransform(p, [0.12, 0.62], [geo.hy, 0])
-  const headScale = useTransform(p, [0.12, 0.62], [0.5, 1])
-  const headOpacity = useTransform(p, [0.14, 0.34], [0, 1])
+  // The ring becomes a smile: a marigold curve draws itself under the portrait and the words
+  // "Spreading smiles" slide along it. The words then fade as the headline takes over; the
+  // smile curve stays as the hero's signature mark.
+  const smileDraw = useTransform(p, [0.04, 0.24], [0, 1])
+  const smileOpacity = useTransform(p, [0.03, 0.06], [0, 1])
+  const smileTextOpacity = useTransform(p, [0.06, 0.16, 0.3, 0.42], [0, 1, 1, 0])
+  const smileTextOffset = useTransform(p, [0.06, 0.26], ['8%', '50%'])
+
+  // Headline: rises from the smile and lands in place.
+  const headX = useTransform(p, [0.3, 0.66], [geo.hx, 0])
+  const headY = useTransform(p, [0.3, 0.66], [geo.hy, 0])
+  const headScale = useTransform(p, [0.3, 0.66], [0.5, 1])
+  const headOpacity = useTransform(p, [0.32, 0.46], [0, 1])
 
   // Description and actions rise in last.
-  const restOpacity = useTransform(p, [0.55, 0.8], [0, 1])
-  const restY = useTransform(p, [0.55, 0.8], [24, 0])
+  const restOpacity = useTransform(p, [0.62, 0.86], [0, 1])
+  const restY = useTransform(p, [0.62, 0.86], [24, 0])
 
   // "Scroll" hint at the start.
   const hintOpacity = useTransform(p, [0, 0.08], [1, 0])
@@ -90,7 +98,14 @@ export function Hero() {
           (still ? 'relative min-h-svh' : 'sticky top-0 h-svh overflow-hidden') + ' hero-stage flex items-center'
         }
       >
-        <div className="mx-auto grid w-full max-w-[86rem] items-center justify-items-center gap-6 px-6 pt-28 pb-8 sm:px-8 md:px-12 lg:grid-cols-[auto_1fr] lg:justify-items-start lg:gap-20 lg:pt-20 [@media(max-height:700px)]:pt-24">
+        {/* Happy pastel blobs */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="animate-breathe absolute -top-24 -left-24 size-80 rounded-full bg-peach/80 blur-3xl md:size-[28rem]" />
+          <div className="animate-breathe absolute top-1/3 -right-28 size-72 rounded-full bg-mint/80 blur-3xl [animation-delay:-2s] md:size-[26rem]" />
+          <div className="animate-breathe absolute -bottom-24 left-1/4 size-72 rounded-full bg-butter/90 blur-3xl [animation-delay:-4s] md:size-[24rem]" />
+          <div className="animate-breathe absolute top-10 left-1/2 size-56 rounded-full bg-pink/70 blur-3xl [animation-delay:-3s]" />
+        </div>
+        <div className="mx-auto grid w-full max-w-[86rem] items-center justify-items-center gap-6 px-6 pt-28 pb-8 sm:px-8 md:px-12 lg:gap-8 lg:pt-24 [@media(max-height:700px)]:pt-24">
           {/* Portrait */}
           <div ref={portraitRef} className="relative z-10 size-[var(--d)]">
             <motion.div style={{ x: portraitX, y: portraitY, scale: portraitScale }} className="relative size-full">
@@ -121,26 +136,53 @@ export function Hero() {
                 fetchPriority="high"
                 className="hero-portrait absolute bottom-0 left-1/2 max-w-none -translate-x-1/2"
               />
+              {/* The smile: drawn under the circle, with the words riding along it */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 500 500"
+                className="pointer-events-none absolute -inset-[17%] size-[134%] overflow-visible"
+              >
+                <path id="smile-text-path" d="M78,392 Q250,548 422,392" fill="none" />
+                <motion.path
+                  d="M104,430 Q250,566 396,430"
+                  fill="none"
+                  stroke="#E39A2F"
+                  strokeWidth="10"
+                  strokeLinecap="round"
+                  style={{ pathLength: smileDraw, opacity: smileOpacity }}
+                />
+                <motion.text
+                  className="fill-plum-ink font-heading"
+                  fontSize="30"
+                  letterSpacing="1.5"
+                  textAnchor="middle"
+                  style={{ opacity: smileTextOpacity }}
+                >
+                  <motion.textPath href="#smile-text-path" startOffset={smileTextOffset}>
+                    Spreading smiles
+                  </motion.textPath>
+                </motion.text>
+              </svg>
             </motion.div>
           </div>
 
           {/* Words */}
-          <div className="relative z-20 max-w-xl text-center lg:text-left">
+          <div className="relative z-20 mt-[calc(var(--d)*0.2)] max-w-3xl text-center">
             <div ref={headlineRef} className="inline-block">
               <motion.h1
                 style={{ x: headX, y: headY, scale: headScale, opacity: headOpacity }}
-                className="font-heading text-5xl leading-[0.95] font-medium tracking-tight text-balance sm:text-6xl xl:text-[5.5rem] [@media(max-height:700px)]:text-4xl"
+                className="font-heading text-5xl leading-[0.95] font-medium tracking-tight text-balance sm:text-6xl lg:text-7xl lg:whitespace-nowrap xl:text-[5.5rem] [@media(max-height:700px)]:text-4xl"
               >
                 Spreading smiles.
               </motion.h1>
             </div>
 
             <motion.div style={{ opacity: restOpacity, y: restY }}>
-              <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-foreground/80 sm:mt-5 sm:text-lg lg:mx-0">
+              <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-foreground/80 sm:mt-5 sm:text-lg lg:max-w-xl">
                 Art of Living faculty since 2012. Shivani teaches breathwork, meditation and life skills to children,
                 students, families and workplaces. Your first half-hour session is free.
               </p>
-              <div className="mt-6 flex items-center justify-center gap-2.5 sm:mt-7 sm:gap-3 lg:justify-start">
+              <div className="mt-6 flex items-center justify-center gap-2.5 sm:mt-7 sm:gap-3">
                 <a
                   href="#contact"
                   className="leaf-sm bg-primary px-5 py-3.5 font-semibold whitespace-nowrap text-primary-foreground sm:px-7 shadow-[0_12px_30px_-12px_rgba(94,71,133,0.8)] transition-transform hover:-translate-y-0.5 active:scale-95"
@@ -154,7 +196,7 @@ export function Hero() {
                   See programs
                 </a>
               </div>
-              <div className="mt-6 flex items-center justify-center gap-5 text-foreground/60 sm:mt-8 lg:justify-start [@media(max-height:700px)]:hidden">
+              <div className="mt-6 flex items-center justify-center gap-5 text-foreground/60 sm:mt-8 [@media(max-height:700px)]:hidden">
                 {socials.map(({ icon: Icon, href, label }) => (
                   <a
                     key={href}

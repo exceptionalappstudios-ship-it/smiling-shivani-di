@@ -121,7 +121,7 @@ export const presence: { group: string; names: Organisation[] }[] = [
   },
 ]
 
-// Gallery for the parallax grid: split into three columns in this order (3 / 3 / 2).
+// Gallery for the parallax grid: split into three columns in this order (3 / 3 / 3).
 // The outer columns drift on scroll; the middle one stays still. CONFIRM captions with Shivani.
 export const moments = [
   { src: img('moment-parul-meditation.webp'), alt: 'Hundreds of students meditating on a field at sunrise, facing a stage at Parul University', caption: 'Group meditation at Parul University' },
@@ -132,6 +132,7 @@ export const moments = [
   { src: img('moment-auditorium.webp'), alt: 'Shivani on stage in an auditorium, with meditation music on the screen behind her', caption: 'Guided meditation for students' },
   { src: img('moment-rooftop-1.webp'), alt: 'Participants at an outdoor rooftop workshop following an exercise led by Shivani', caption: 'Outdoor workshop' },
   { src: img('moment-group.webp'), alt: 'Shivani with a large group of young participants after a program', caption: 'With participants after a program' },
+  { src: img('moment-flower-arch.webp'), alt: 'Shivani laughing in an orange kurta and floral scarf in front of a flower arch', caption: 'All smiles', position: '50% 30%' },
 ]
 
 export const faqs = [

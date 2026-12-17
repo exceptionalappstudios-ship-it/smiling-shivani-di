@@ -50,18 +50,18 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
   }
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-32">
-      <Container className="grid gap-12 md:grid-cols-2 md:gap-20">
-        <Reveal className="max-w-md">
+    <section id="contact" className="scroll-mt-20 bg-peach/45 py-20 md:py-32">
+      <Container className="flex flex-col items-center gap-12">
+        <Reveal className="max-w-xl text-center">
           <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             Book your free half-hour session
           </h2>
-          <SmileMark className="mt-3" />
+          <SmileMark className="mx-auto mt-3" />
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Tell Shivani a little about yourself. The form opens WhatsApp with your message ready to send. Nothing is
             stored on this website.
           </p>
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
             <li>
               <a
                 href={whatsappLink()}
@@ -83,7 +83,7 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
           </ul>
         </Reveal>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="w-full max-w-xl">
           <form
             onSubmit={handleSubmit}
             noValidate

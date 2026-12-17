@@ -50,13 +50,16 @@ function Card({ name, logo, dark, group }: Item) {
 
 export function Presence() {
   return (
-    <section id="presence" className="scroll-mt-20 overflow-hidden py-20 md:py-32">
+    <section id="presence" className="scroll-mt-20 overflow-hidden bg-mint/45 py-20 md:py-32">
       <Container>
         <SectionHead title="Where Shivani has taught">
           Seminars, workshops and programs at more than 20 schools, universities, companies and public institutions, in
           India and abroad.
         </SectionHead>
-        <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground" aria-label="Key">
+        <ul
+          className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
+          aria-label="Key"
+        >
           {presence.map((g) => (
             <li key={g.group} className="flex items-center gap-2">
               <span className={cn('size-2 rounded-full', groupColor[g.group].dot)} aria-hidden="true" />

@@ -6,10 +6,10 @@ import { Container } from './Section'
 
 // One soft tint per tile, from the same palette as the background icons.
 const tints = [
-  'bg-[#8F6FBD]/14 text-[#5A3F8C]',
-  'bg-[#E39A2F]/16 text-[#8A520A]',
-  'bg-[#DB6F92]/14 text-[#9C3A5C]',
-  'bg-[#5E9E7D]/16 text-[#2F6A4C]',
+  'bg-secondary text-[#5A3F8C]',
+  'bg-butter text-[#7A4A06]',
+  'bg-pink text-[#93305A]',
+  'bg-mint text-[#2A6446]',
 ]
 
 export function Impact() {
@@ -21,7 +21,7 @@ export function Impact() {
             <StaggerItem
               key={item.label}
               className={cn(
-                'leaf flex flex-col gap-1 px-5 py-6 transition-transform duration-300 hover:-translate-y-1 md:px-7 md:py-8',
+                'leaf flex flex-col items-center gap-1 px-5 py-6 text-center transition-transform duration-300 hover:-translate-y-1 md:px-7 md:py-8',
                 tints[i % tints.length],
               )}
             >
