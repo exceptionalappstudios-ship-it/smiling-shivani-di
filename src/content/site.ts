@@ -25,14 +25,13 @@ export const navLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-// TEMPORARY stock images from Unsplash. Replace with Shivani's own photos before launch
-// (put them in /public/images and change these paths, e.g. '/images/hero.jpg').
-const unsplash = (id: string, w: number, h: number) =>
-  `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&q=80&fm=jpg`
+// Photos live in /public/images. BASE_URL keeps the paths working on GitHub Pages.
+const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
 
 export const images = {
-  hero: unsplash('photo-1506126613408-eca07ce68773', 640, 800),
-  about: unsplash('photo-1508672019048-805c876b67e2', 800, 1000),
+  hero: img('shivani-hero.webp'),
+  about: img('shivani-about.webp'),
+  withGurudev: img('shivani-with-gurudev.webp'),
 }
 
 export const impact = [
@@ -97,12 +96,17 @@ export const presence = [
   },
 ]
 
-// TEMPORARY stock photos: replace with real program photos and accurate captions before launch.
+// Gallery order matters: the grid is built for wide, tall, normal, normal, tall, wide, normal, normal.
+// CONFIRM captions with Shivani.
 export const moments = [
-  { src: unsplash('photo-1545205597-3d9d02c29597', 900, 700), alt: 'A group practising yoga outdoors', caption: 'Group practice', span: 'wide' },
-  { src: unsplash('photo-1524178232363-1fb2b075b655', 700, 900), alt: 'A seminar in a full room', caption: 'Seminars and talks', span: 'tall' },
-  { src: unsplash('photo-1529156069898-49953e39b3ac', 900, 700), alt: 'Young people sitting together, arms around each other', caption: 'Youth programs', span: 'normal' },
-  { src: unsplash('photo-1552664730-d307ca884978', 900, 700), alt: 'A team workshop around a table', caption: 'Workplace programs', span: 'normal' },
+  { src: img('moment-parul-meditation.webp'), alt: 'Hundreds of students meditating on a field at sunrise, facing a stage at Parul University', caption: 'Group meditation at Parul University', span: 'wide' },
+  { src: img('moment-painted-hands.webp'), alt: 'Shivani laughing and holding up hands covered in red paint', caption: 'Hands-on fun during a program', span: 'tall' },
+  { src: img('moment-classroom.webp'), alt: 'Shivani speaking to a full classroom of college students', caption: 'Session with college students', span: 'normal' },
+  { src: img('moment-auditorium.webp'), alt: 'Shivani on stage in an auditorium, with meditation music on the screen behind her', caption: 'Guided meditation for students', span: 'normal' },
+  { src: img('moment-rooftop-1.webp'), alt: 'Participants at an outdoor rooftop workshop following an exercise led by Shivani', caption: 'Outdoor workshop', span: 'tall' },
+  { src: img('moment-satsang-hall.webp'), alt: 'Shivani dressed in white, speaking with a microphone in front of a portrait of Gurudev framed in marigolds', caption: 'Leading a session', span: 'wide', position: '50% 78%' },
+  { src: img('moment-group.webp'), alt: 'Shivani with a large group of young participants after a program', caption: 'With participants after a program', span: 'normal' },
+  { src: img('moment-rooftop-2.webp'), alt: 'Shivani speaking to participants seated around tables at a rooftop workshop', caption: 'Workshop in progress', span: 'normal' },
 ] as const
 
 export const faqs = [

@@ -149,6 +149,15 @@
   }
 }
 
+/* Hero cut-out: everything above the circle's centre line shows (so the head rises out of the circle);
+   below it, the photo is clipped to the circle. Image width is sized so its bottom meets the circle's bottom. */
+.hero-cutout {
+  --cut: linear-gradient(to bottom, #000 calc(50% + 1rem), transparent calc(50% + 1rem)),
+    radial-gradient(ellipse 50% 45% at 50% calc(50% + 1rem), #000 99%, transparent 100%);
+  -webkit-mask-image: var(--cut);
+  mask-image: var(--cut);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

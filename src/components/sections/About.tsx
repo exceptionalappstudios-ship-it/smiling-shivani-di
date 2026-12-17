@@ -13,8 +13,8 @@ export function About() {
       <Container className="grid items-center gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
         <img
           src={images.about}
-          alt="A person meditating on a jetty by a mountain lake"
-          width={800}
+          alt="Shivani Patel smiling, seated on a sofa under a neon sign that reads shine on"
+          width={750}
           height={1000}
           loading="lazy"
           className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-[2.5rem] object-cover"

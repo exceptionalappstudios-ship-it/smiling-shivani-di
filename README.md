@@ -32,13 +32,15 @@ Keeping third-party UI pieces such as `minimalist-hero.tsx` in the same folder m
 
 ## Before launch
 
-- [ ] Replace the **temporary Unsplash stock photos** (`images` and `moments` in `src/content/site.ts`) with
-      Shivani's own photos in `public/images/`, and fix the gallery captions.
-- [ ] Ideally a portrait of Shivani with the background removed (PNG) for the hero; it sits over the lavender circle.
+- [ ] Confirm the gallery captions (`moments` in `src/content/site.ts`) with Shivani.
 - [ ] Confirm the location (`Vadodara, Gujarat`), the program one-liners and the social links.
 - [ ] Add a testimonials section once there are real, named testimonials (with permission).
 - [ ] Copy `public/_headers` into the host's header settings if the host does not read `_headers`.
-      When the stock photos are gone, remove `https://images.unsplash.com` from the CSP.
+
+## Photos
+
+All photos are Shivani's own, in `public/images/` as WebP. The hero image (`shivani-hero.webp`) is a background-removed
+cut-out made locally with [rembg](https://github.com/danielgatis/rembg) using the `birefnet-portrait` model.
 
 ## Notes
 
