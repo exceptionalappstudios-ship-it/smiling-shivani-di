@@ -87,18 +87,37 @@ export const programGroups: ProgramGroup[] = [
 
 export const allPrograms = programGroups.flatMap((g) => g.programs)
 
-export const presence = [
+// Logos come from each organisation's own website (public/images/logos). Where no logo is set,
+// the site shows an initials badge instead. `dark: true` = a light logo that needs a dark tile.
+export type Organisation = { name: string; logo?: string; dark?: boolean }
+
+const logo = (file: string) => img(`logos/${file}`)
+
+export const presence: { group: string; names: Organisation[] }[] = [
   {
     group: 'Education',
-    names: ['Parul University', 'SVNIT', 'MSU Baroda', 'Sigma University', "Bhavan's School", 'Poddar World School'],
+    names: [
+      { name: 'Parul University', logo: logo('parul-university.svg') },
+      { name: 'SVNIT', logo: logo('svnit.webp') },
+      { name: 'MSU Baroda', logo: logo('msu-baroda.webp') },
+      { name: 'Sigma University', logo: logo('sigma-university.webp') },
+      { name: "Bhavan's School" },
+      { name: 'Poddar World School' },
+    ],
   },
   {
     group: 'Companies',
-    names: ['Reliance Industries', 'Bank of Baroda', 'Heubach', 'IDEX India', 'Celebrity Cruises, USA & Mexico'],
+    names: [
+      { name: 'Reliance Industries', logo: logo('reliance.webp') },
+      { name: 'Bank of Baroda', logo: logo('bank-of-baroda.webp') },
+      { name: 'Heubach', logo: logo('heubach.webp') },
+      { name: 'IDEX India', logo: logo('idex.svg'), dark: true },
+      { name: 'Celebrity Cruises, USA & Mexico', logo: logo('celebrity-cruises.svg') },
+    ],
   },
   {
     group: 'Public service',
-    names: ['Vadodara Police', 'National Academy of Indian Railways'],
+    names: [{ name: 'Vadodara Police' }, { name: 'National Academy of Indian Railways' }],
   },
 ]
 

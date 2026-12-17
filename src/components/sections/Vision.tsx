@@ -1,14 +1,19 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { images } from '@/content/site'
 import { Parallax } from './Parallax'
 import { Container } from './Section'
 
 export function Vision() {
   return (
-    <section aria-labelledby="vision-title" className="bg-plum-ink py-20 text-white md:py-24">
+    <section aria-labelledby="vision-title" className="relative overflow-hidden bg-plum-ink py-20 text-white md:py-28">
+      <div
+        aria-hidden="true"
+        className="animate-breathe absolute -top-40 -right-40 size-[28rem] rounded-full bg-accent/25 blur-3xl"
+      />
       <h2 id="vision-title" className="sr-only">
         Vision and mission
       </h2>
-      <Container className="grid items-center gap-12 md:grid-cols-[4fr_8fr] md:gap-20">
+      <Container className="relative grid items-center gap-12 md:grid-cols-[4fr_8fr] md:gap-20">
         <Parallax distance={60}>
           <figure className="mx-auto w-full max-w-xs">
             <img
@@ -25,18 +30,18 @@ export function Vision() {
           </figure>
         </Parallax>
         <div className="grid gap-10">
-          <div>
+          <Reveal>
             <h3 className="text-lg font-medium text-circle">Vision</h3>
-            <p className="mt-3 font-heading text-2xl leading-snug md:text-3xl">
+            <p className="mt-3 font-heading text-2xl leading-snug md:text-[2rem]">
               A stress-free, smiling world, as envisioned by Gurudev Sri Sri Ravi Shankar.
             </p>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={0.15}>
             <h3 className="text-lg font-medium text-circle">Mission</h3>
-            <p className="mt-3 font-heading text-2xl leading-snug md:text-3xl">
+            <p className="mt-3 font-heading text-2xl leading-snug md:text-[2rem]">
               To reach every individual, and help them put this practical knowledge to work in daily life.
             </p>
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

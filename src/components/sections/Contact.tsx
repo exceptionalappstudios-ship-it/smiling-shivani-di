@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react'
-import { MessageCircle, Phone } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Check, MessageCircle, Phone } from 'lucide-react'
+import { Reveal } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -18,6 +19,13 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
   const [who, setWho] = useState(whoOptions[0])
   const [message, setMessage] = useState('')
   const [nameError, setNameError] = useState(false)
+  const [sent, setSent] = useState(false)
+
+  useEffect(() => {
+    if (!sent) return
+    const t = setTimeout(() => setSent(false), 4000)
+    return () => clearTimeout(t)
+  }, [sent])
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -38,13 +46,14 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
       .filter(Boolean)
       .join('\n')
     window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+    setSent(true)
   }
 
   return (
-    <section id="contact" className="scroll-mt-6 py-24 md:py-32">
+    <section id="contact" className="scroll-mt-20 py-20 md:py-32">
       <Container className="grid gap-12 md:grid-cols-2 md:gap-20">
-        <div className="max-w-md">
-          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">
+        <Reveal className="max-w-md">
+          <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             Book your free half-hour session
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -63,75 +72,92 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
               </a>
             </li>
             <li>
-              <a href={contact.phoneHref} className="inline-flex items-center gap-3 font-semibold text-primary hover:underline">
+              <a
+                href={contact.phoneHref}
+                className="inline-flex items-center gap-3 font-semibold text-primary hover:underline"
+              >
                 <Phone className="size-5" aria-hidden="true" /> Call {contact.phoneDisplay}
               </a>
             </li>
           </ul>
-        </div>
+        </Reveal>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="space-y-5 rounded-3xl bg-card p-6 ring-1 ring-border md:p-8"
-        >
-          <div className="space-y-2">
-            <Label htmlFor="f-name">Your name</Label>
-            <Input
-              id="f-name"
-              autoComplete="name"
-              maxLength={80}
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={nameError || undefined}
-              aria-describedby={nameError ? 'f-name-error' : undefined}
-              className="h-11 text-base"
-            />
-            {nameError && (
-              <p id="f-name-error" className="text-sm text-destructive">
-                Enter your name so Shivani knows who is writing.
-              </p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="f-who">I am</Label>
-            <select id="f-who" value={who} onChange={(e) => setWho(e.target.value)} className={selectClass}>
-              {whoOptions.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="f-program">Program I'm interested in</Label>
-            <select
-              id="f-program"
-              value={program}
-              onChange={(e) => onProgramChange(e.target.value)}
-              className={selectClass}
+        <Reveal delay={0.1}>
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="space-y-5 rounded-[2rem] bg-card p-6 shadow-[0_30px_60px_-40px_rgba(62,46,88,0.5)] ring-1 ring-border md:p-8"
+          >
+            <div className="space-y-2">
+              <Label htmlFor="f-name">Your name</Label>
+              <Input
+                id="f-name"
+                autoComplete="name"
+                maxLength={80}
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-invalid={nameError || undefined}
+                aria-describedby={nameError ? 'f-name-error' : undefined}
+                className="h-11 text-base"
+              />
+              {nameError && (
+                <p id="f-name-error" className="text-sm text-destructive">
+                  Enter your name so Shivani knows who is writing.
+                </p>
+              )}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="f-who">I am</Label>
+              <select id="f-who" value={who} onChange={(e) => setWho(e.target.value)} className={selectClass}>
+                {whoOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="f-program">Program I'm interested in</Label>
+              <select
+                id="f-program"
+                value={program}
+                onChange={(e) => onProgramChange(e.target.value)}
+                className={selectClass}
+              >
+                {programOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="f-message">
+                Message <span className="font-normal text-muted-foreground">(optional)</span>
+              </Label>
+              <Textarea
+                id="f-message"
+                rows={4}
+                maxLength={600}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="text-base"
+              />
+            </div>
+            <Button
+              type="submit"
+              className="h-12 w-full rounded-full px-6 text-base transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
-              {programOptions.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="f-message">
-              Message <span className="font-normal text-muted-foreground">(optional)</span>
-            </Label>
-            <Textarea
-              id="f-message"
-              rows={4}
-              maxLength={600}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="text-base"
-            />
-          </div>
-          <Button type="submit" className="h-11 w-full rounded-full px-6 text-base">
-            Send on WhatsApp
-          </Button>
-        </form>
+              {sent ? (
+                <>
+                  <Check className="size-5" aria-hidden="true" /> WhatsApp opened
+                </>
+              ) : (
+                'Send on WhatsApp'
+              )}
+            </Button>
+            <p role="status" className="sr-only">
+              {sent ? 'WhatsApp opened with your message. Press send there to reach Shivani.' : ''}
+            </p>
+          </form>
+        </Reveal>
       </Container>
     </section>
   )

@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/motion/Reveal'
 import { images } from '@/content/site'
 import { Parallax } from './Parallax'
 import { Container } from './Section'
@@ -10,20 +11,24 @@ const credentials = [
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-6 py-24 md:py-32">
-      <Container className="grid items-center gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
-        <Parallax distance={80}>
+    <section id="about" className="scroll-mt-20 py-20 md:py-32">
+      <Container className="grid items-center gap-14 md:grid-cols-[5fr_7fr] md:gap-20">
+        <Parallax distance={80} className="relative mx-auto w-full max-w-sm">
           <img
             src={images.about}
             alt="Shivani Patel smiling, seated on a sofa under a neon sign that reads shine on"
             width={750}
             height={1000}
             loading="lazy"
-            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-[2.5rem] object-cover"
+            className="aspect-[4/5] w-full rounded-t-full rounded-b-[2.5rem] object-cover shadow-[0_30px_60px_-30px_rgba(62,46,88,0.5)]"
           />
+          <div className="animate-float absolute -bottom-5 -left-3 rounded-2xl bg-card px-5 py-3 shadow-lg ring-1 ring-border md:-left-8">
+            <p className="font-heading text-3xl leading-none text-primary">2012</p>
+            <p className="mt-1 text-xs font-semibold text-muted-foreground">Teaching since</p>
+          </div>
         </Parallax>
-        <div className="max-w-xl">
-          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">
+        <Reveal className="max-w-xl">
+          <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             An architect who found her calling in teaching people to breathe, smile and grow
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
@@ -44,7 +49,7 @@ export function About() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </Container>
     </section>
   )

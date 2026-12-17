@@ -149,14 +149,53 @@
   }
 }
 
-/* Hero cut-out: everything above the circle's centre line shows (so the head rises out of the circle);
-   below it, the photo is clipped to the circle. Image width is sized so its bottom meets the circle's bottom. */
-.hero-cutout {
-  --cut: linear-gradient(to bottom, #000 calc(50% + 1rem), transparent calc(50% + 1rem)),
-    radial-gradient(ellipse 50% 45% at 50% calc(50% + 1rem), #000 99%, transparent 100%);
+/* Hero cut-out. --d is the circle's diameter. The photo's bottom sits on the circle's bottom and it is
+   2rem taller than the circle, so the head rises out of the top. Above the circle's centre line the photo
+   shows freely; below it, it is clipped to the circle. */
+.hero-portrait {
+  height: calc(var(--d) + 2rem);
+  width: auto;
+  --cut: linear-gradient(to bottom, #000 calc(100% - var(--d) / 2), transparent calc(100% - var(--d) / 2)),
+    radial-gradient(circle calc(var(--d) / 2) at 50% calc(100% - var(--d) / 2), #000 99%, transparent 100%);
   -webkit-mask-image: var(--cut);
   mask-image: var(--cut);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
+
+/* Hero circle diameter by screen size (in plain CSS so the order of the rules is explicit). */
+.hero-stage { --d: 13rem; }
+@media (min-height: 740px) { .hero-stage { --d: 15rem; } }
+@media (min-width: 640px) { .hero-stage { --d: 17rem; } }
+@media (min-width: 1024px) { .hero-stage { --d: 24rem; } }
+@media (min-width: 1280px) { .hero-stage { --d: 27rem; } }
+@media (min-width: 1024px) and (max-height: 780px) { .hero-stage { --d: 21rem; } }
+
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.045; }
+}
+.animate-breathe { animation: breathe 7s ease-in-out infinite; }
+
+@keyframes spin-slow { to { rotate: 360deg; } }
+.animate-spin-slow { animation: spin-slow 40s linear infinite; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@keyframes marquee { to { translate: -50% 0; } }
+.marquee-track { animation: marquee var(--marquee-duration, 45s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -164,6 +203,8 @@
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .marquee-track { animation: none !important; }
 }

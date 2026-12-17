@@ -48,6 +48,12 @@ Live at https://exceptionalappstudios-ship-it.github.io/smiling-shivani-di/
 All photos are Shivani's own, in `public/images/` as WebP. The hero image (`shivani-hero.webp`) is a background-removed
 cut-out made locally with [rembg](https://github.com/danielgatis/rembg) using the `birefnet-portrait` model.
 
+## Logos
+
+Organisation logos in `public/images/logos/` were taken from each organisation's own website. Bhavan's School,
+Poddar World School, Vadodara Police and the National Academy of Indian Railways show initials badges: add a logo
+file and a `logo` entry in `presence` (`src/content/site.ts`) to replace one. Do not use the State Emblem of India.
+
 ## Notes
 
 - The contact form does not send or store anything. It opens WhatsApp with the message pre-filled.
