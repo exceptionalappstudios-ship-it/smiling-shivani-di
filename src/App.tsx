@@ -1,0 +1,41 @@
+import { useState } from 'react'
+import { About } from '@/components/sections/About'
+import { Contact } from '@/components/sections/Contact'
+import { FloatingWhatsApp } from '@/components/sections/FloatingWhatsApp'
+import { Footer } from '@/components/sections/Footer'
+import { Impact } from '@/components/sections/Impact'
+import { Moments } from '@/components/sections/Moments'
+import { Presence } from '@/components/sections/Presence'
+import { Programs } from '@/components/sections/Programs'
+import { Questions } from '@/components/sections/Questions'
+import { SiteHero } from '@/components/sections/SiteHero'
+import { Vision } from '@/components/sections/Vision'
+
+export default function App() {
+  const [program, setProgram] = useState('Not sure yet')
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
+      <SiteHero />
+      <main id="main">
+        <Impact />
+        <About />
+        <Programs onAsk={setProgram} />
+        <Vision />
+        <Presence />
+        <Moments />
+        {/* Testimonials: add once real, named testimonials (with permission) are collected. */}
+        <Questions />
+        <Contact program={program} onProgramChange={setProgram} />
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+    </>
+  )
+}
