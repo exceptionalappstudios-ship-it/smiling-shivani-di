@@ -100,13 +100,16 @@ export function Hero() {
         }
       >
         {/* Happy pastel blobs */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_60%,transparent)]"
+        >
           <div className="animate-breathe absolute -top-24 -left-24 size-80 rounded-full bg-peach/80 blur-3xl md:size-[28rem]" />
           <div className="animate-breathe absolute top-1/3 -right-28 size-72 rounded-full bg-mint/80 blur-3xl [animation-delay:-2s] md:size-[26rem]" />
           <div className="animate-breathe absolute -bottom-24 left-1/4 size-72 rounded-full bg-butter/90 blur-3xl [animation-delay:-4s] md:size-[24rem]" />
           <div className="animate-breathe absolute top-10 left-1/2 size-56 rounded-full bg-pink/70 blur-3xl [animation-delay:-3s]" />
         </div>
-        <div className="mx-auto grid w-full max-w-[86rem] items-center justify-items-center gap-6 px-6 pt-28 pb-8 sm:px-8 md:px-12 lg:gap-8 lg:pt-24 [@media(max-height:700px)]:pt-24">
+        <div className="mx-auto grid w-full max-w-[86rem] items-center justify-items-center gap-6 px-6 pt-28 pb-8 sm:px-8 md:px-12 lg:gap-6 lg:pt-20 [@media(max-height:700px)]:pt-24">
           {/* Portrait */}
           <div ref={portraitRef} className="relative z-10 size-[var(--d)]">
             <motion.div style={{ x: portraitX, y: portraitY, scale: portraitScale }} className="relative size-full">
@@ -208,7 +211,7 @@ export function Hero() {
             </div>
 
             <motion.div style={{ opacity: restOpacity, y: restY }}>
-              <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-foreground/80 sm:mt-5 sm:text-lg lg:max-w-xl">
+              <p className="mx-auto mt-4 max-w-md text-[0.95rem] leading-relaxed text-foreground/80 sm:mt-5 sm:text-lg lg:max-w-2xl text-balance">
                 Art of Living faculty since 2012. Shivani teaches breathwork, meditation and life skills to children,
                 students, families and workplaces. Your first half-hour session is free.
               </p>

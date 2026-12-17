@@ -178,9 +178,9 @@
 .hero-stage { --d: 13rem; }
 @media (min-height: 740px) { .hero-stage { --d: 15rem; } }
 @media (min-width: 640px) { .hero-stage { --d: 17rem; } }
-@media (min-width: 1024px) { .hero-stage { --d: 20rem; } }
-@media (min-width: 1280px) and (min-height: 860px) { .hero-stage { --d: 23rem; } }
-@media (min-width: 1024px) and (max-height: 780px) { .hero-stage { --d: 16rem; } }
+/* From laptops up the circle also follows the screen height, so the whole hero always fits. */
+@media (min-width: 1024px) { .hero-stage { --d: min(20rem, 32svh); } }
+@media (min-width: 1280px) { .hero-stage { --d: min(23rem, 32svh); } }
 
 /* Leaf shape: the site's corner style. Curved top-left and bottom-right, nearly square elsewhere,
    like a petal or leaf. Use instead of uniform rounded corners. */
