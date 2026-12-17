@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { About } from '@/components/sections/About'
+import { BackgroundIcons } from '@/components/sections/BackgroundIcons'
 import { Contact } from '@/components/sections/Contact'
 import { FloatingWhatsApp } from '@/components/sections/FloatingWhatsApp'
 import { Footer } from '@/components/sections/Footer'
@@ -15,7 +16,8 @@ export default function App() {
   const [program, setProgram] = useState('Not sure yet')
 
   return (
-    <>
+    <div className="relative isolate">
+      <BackgroundIcons />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
@@ -36,6 +38,6 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-    </>
+    </div>
   )
 }

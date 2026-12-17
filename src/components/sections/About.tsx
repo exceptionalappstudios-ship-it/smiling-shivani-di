@@ -1,4 +1,5 @@
 import { images } from '@/content/site'
+import { Parallax } from './Parallax'
 import { Container } from './Section'
 
 const credentials = [
@@ -11,14 +12,16 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-6 py-24 md:py-32">
       <Container className="grid items-center gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
-        <img
-          src={images.about}
-          alt="Shivani Patel smiling, seated on a sofa under a neon sign that reads shine on"
-          width={750}
-          height={1000}
-          loading="lazy"
-          className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-[2.5rem] object-cover"
-        />
+        <Parallax distance={80}>
+          <img
+            src={images.about}
+            alt="Shivani Patel smiling, seated on a sofa under a neon sign that reads shine on"
+            width={750}
+            height={1000}
+            loading="lazy"
+            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-[2.5rem] object-cover"
+          />
+        </Parallax>
         <div className="max-w-xl">
           <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">
             An architect who found her calling in teaching people to breathe, smile and grow

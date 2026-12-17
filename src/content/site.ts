@@ -41,45 +41,51 @@ export const impact = [
   { value: '7,000+', label: 'lives touched' },
 ]
 
-export type Program = { name: string; note: string }
-export type ProgramGroup = { audience: string; programs: Program[] }
+export type ProgramGroup = {
+  audience: string
+  line: string
+  image: string
+  imageAlt: string
+  imagePosition?: string
+  programs: string[]
+}
 
+// One card per audience. Photos are Shivani's own (reused from the gallery).
 export const programGroups: ProgramGroup[] = [
   {
     audience: 'Children and teens',
-    programs: [
-      { name: 'Utkarsha Yoga', note: 'Yoga, breathing and play for children' },
-      { name: 'Medha Yoga, Level 1', note: 'Focus, confidence and calm for teenagers' },
-      { name: 'Stress Free Exams', note: 'Handling exam pressure with a clear mind' },
-    ],
+    line: 'Focus, confidence and calm for young minds.',
+    image: img('moment-group.webp'),
+    imageAlt: 'Young participants gathered with Shivani after a program',
+    programs: ['Utkarsha Yoga', 'Medha Yoga, Level 1', 'Stress Free Exams'],
   },
   {
     audience: 'Youth and adults',
-    programs: [
-      { name: 'Happiness Program', note: 'Breathwork and meditation for everyday life' },
-      { name: 'Happiness Program for Youths', note: 'The Happiness Program, shaped for young adults' },
-      { name: 'Yes!+', note: 'Energy and direction for college students' },
-      { name: 'Health & Happiness', note: 'Simple daily practices for body and mind' },
-    ],
+    line: 'Breathwork and meditation for everyday life.',
+    image: img('moment-parul-meditation.webp'),
+    imageAlt: 'Students meditating together on a field at sunrise',
+    imagePosition: '50% 70%',
+    programs: ['Happiness Program', 'Happiness Program for Youths', 'Yes!+', 'Health & Happiness'],
   },
   {
     audience: 'Parents and teachers',
-    programs: [
-      { name: 'Know Your Child', note: 'Understanding and guiding younger children' },
-      { name: 'Know Your Teen', note: 'Connecting with your teenager' },
-      { name: 'Stress Free Teaching', note: 'Calm, energy and patience in the classroom' },
-    ],
+    line: 'Understand, guide and stay calm with children.',
+    image: img('moment-satsang-hall.webp'),
+    imageAlt: 'Shivani speaking to a seated group in front of a portrait of Gurudev',
+    imagePosition: '50% 75%',
+    programs: ['Know Your Child', 'Know Your Teen', 'Stress Free Teaching'],
   },
   {
     audience: 'Workplaces and communities',
-    programs: [
-      { name: 'Excellence at Workplace (MSME)', note: 'Stress management and teamwork for MSME teams' },
-      { name: 'Prison Smart', note: 'Breathwork and rehabilitation for inmates and staff' },
-    ],
+    line: 'Calmer teams and stronger communities.',
+    image: img('moment-rooftop-1.webp'),
+    imageAlt: 'Participants at an outdoor workshop following an exercise led by Shivani',
+    imagePosition: '50% 45%',
+    programs: ['Excellence at Workplace (MSME)', 'Prison Smart'],
   },
 ]
 
-export const allPrograms = programGroups.flatMap((g) => g.programs.map((p) => p.name))
+export const allPrograms = programGroups.flatMap((g) => g.programs)
 
 export const presence = [
   {

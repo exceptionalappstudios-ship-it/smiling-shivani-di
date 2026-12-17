@@ -4,7 +4,7 @@ import { Container } from './Section'
 
 export function Questions() {
   return (
-    <section id="questions" className="scroll-mt-6 bg-card py-24 md:py-32">
+    <section id="questions" className="scroll-mt-6 bg-card/60 py-24 md:py-32">
       <Container className="grid gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
         <div>
           <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-[2.75rem]">Common questions</h2>

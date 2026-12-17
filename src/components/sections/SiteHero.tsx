@@ -20,7 +20,7 @@ export function SiteHero() {
         { icon: Twitter, href: contact.social.x, label: 'Shivani Patel on X' },
       ]}
       locationText={contact.location}
-      className="h-auto min-h-svh gap-10"
+      className="h-auto min-h-svh gap-10 bg-transparent"
       circleClassName="bg-circle h-[280px] w-[280px] md:h-[340px] md:w-[340px] lg:h-[460px] lg:w-[460px]"
       imageClassName="hero-cutout scale-100 -translate-y-4 w-[17.5rem] md:w-[21rem] lg:w-[27.5rem]"
       headingClassName="font-heading font-medium tracking-tight leading-[0.95] text-6xl md:pl-8 md:text-left md:text-5xl lg:text-6xl xl:text-7xl"

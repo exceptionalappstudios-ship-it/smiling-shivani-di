@@ -3,7 +3,7 @@ import { Container } from './Section'
 
 export function Impact() {
   return (
-    <section aria-label="Impact since 2012" className="bg-muted py-10">
+    <section aria-label="Impact since 2012" className="bg-muted/70 py-10">
       <Container>
         <ul className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4">
           {impact.map((item) => (
