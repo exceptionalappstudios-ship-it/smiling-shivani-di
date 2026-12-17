@@ -32,6 +32,8 @@ export const images = {
   hero: img('shivani-hero.webp'),
   about: img('shivani-about.webp'),
   withGurudev: img('shivani-with-gurudev.webp'),
+  palm: img('shivani-palm.webp'),
+  flowers: img('shivani-flowers.webp'),
 }
 
 export const impact = [

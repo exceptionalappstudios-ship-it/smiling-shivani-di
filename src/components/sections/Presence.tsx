@@ -41,7 +41,6 @@ function Card({ name, logo, dark, group }: Item) {
         )}
       </div>
       <p className="flex items-center gap-2 text-center text-sm font-semibold">
-        <span className={cn('size-1.5 shrink-0 rounded-full', groupColor[group].dot)} aria-hidden="true" />
         {name}
       </p>
     </li>
@@ -56,17 +55,6 @@ export function Presence() {
           Seminars, workshops and programs at more than 20 schools, universities, companies and public institutions, in
           India and abroad.
         </SectionHead>
-        <ul
-          className="mb-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
-          aria-label="Key"
-        >
-          {presence.map((g) => (
-            <li key={g.group} className="flex items-center gap-2">
-              <span className={cn('size-2 rounded-full', groupColor[g.group].dot)} aria-hidden="true" />
-              {g.group}
-            </li>
-          ))}
-        </ul>
       </Container>
 
       {/* Full list for screen readers; the moving rows are decorative copies */}

@@ -74,6 +74,7 @@ export function Hero() {
   // smile curve stays as the hero's signature mark.
   const smileDraw = useTransform(p, [0.04, 0.24], [0, 1])
   const smileOpacity = useTransform(p, [0.03, 0.06], [0, 1])
+  const dimples = useTransform(p, [0.2, 0.27], [0, 1])
   const smileTextOpacity = useTransform(p, [0.06, 0.16, 0.3, 0.42], [0, 1, 1, 0])
   const smileTextOffset = useTransform(p, [0.06, 0.26], ['8%', '50%'])
 
@@ -136,21 +137,50 @@ export function Hero() {
                 fetchPriority="high"
                 className="hero-portrait absolute bottom-0 left-1/2 max-w-none -translate-x-1/2"
               />
-              {/* The smile: drawn under the circle, with the words riding along it */}
+              {/* The smile: a tapered brush-stroke grin with dimples, drawn under the circle,
+                  with the words riding along it */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 500 500"
                 className="pointer-events-none absolute -inset-[17%] size-[134%] overflow-visible"
               >
-                <path id="smile-text-path" d="M78,392 Q250,548 422,392" fill="none" />
-                <motion.path
-                  d="M104,430 Q250,566 396,430"
-                  fill="none"
-                  stroke="#E39A2F"
-                  strokeWidth="10"
-                  strokeLinecap="round"
-                  style={{ pathLength: smileDraw, opacity: smileOpacity }}
-                />
+                <defs>
+                  <linearGradient id="smile-grad" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stopColor="#F2A93B" />
+                    <stop offset="0.5" stopColor="#EE8A3C" />
+                    <stop offset="1" stopColor="#E46F6A" />
+                  </linearGradient>
+                  {/* Reveals the grin from left to right as the page scrolls */}
+                  <mask id="smile-mask" maskUnits="userSpaceOnUse" x="0" y="300" width="500" height="260">
+                    <motion.path
+                      d="M58,394 Q250,606 442,394"
+                      fill="none"
+                      stroke="#fff"
+                      strokeWidth="60"
+                      strokeLinecap="round"
+                      style={{ pathLength: smileDraw }}
+                    />
+                  </mask>
+                </defs>
+                <path id="smile-text-path" d="M92,380 Q250,556 408,380" fill="none" />
+                <motion.g style={{ opacity: smileOpacity }}>
+                  {/* Crescent: full in the middle, tapering to fine points */}
+                  <path
+                    d="M62,392 Q250,618 438,392 Q250,566 62,392 Z"
+                    fill="url(#smile-grad)"
+                    stroke="url(#smile-grad)"
+                    strokeWidth="5"
+                    strokeLinejoin="round"
+                    mask="url(#smile-mask)"
+                  />
+                  {/* Dimples */}
+                  <motion.g style={{ opacity: dimples, scale: dimples }} className="origin-center [transform-box:fill-box]">
+                    <path d="M46,364 Q66,384 62,414" fill="none" stroke="#F2A93B" strokeWidth="9" strokeLinecap="round" />
+                  </motion.g>
+                  <motion.g style={{ opacity: dimples, scale: dimples }} className="origin-center [transform-box:fill-box]">
+                    <path d="M454,364 Q434,384 438,414" fill="none" stroke="#E46F6A" strokeWidth="9" strokeLinecap="round" />
+                  </motion.g>
+                </motion.g>
                 <motion.text
                   className="fill-plum-ink font-heading"
                   fontSize="30"
@@ -167,7 +197,7 @@ export function Hero() {
           </div>
 
           {/* Words */}
-          <div className="relative z-20 mt-[calc(var(--d)*0.2)] max-w-3xl text-center">
+          <div className="relative z-20 mt-[calc(var(--d)*0.27)] max-w-3xl text-center">
             <div ref={headlineRef} className="inline-block">
               <motion.h1
                 style={{ x: headX, y: headY, scale: headScale, opacity: headOpacity }}
