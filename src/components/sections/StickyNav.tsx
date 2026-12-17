@@ -37,7 +37,7 @@ export function StickyNav() {
     >
       <div
         className={cn(
-          'mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full bg-accent/95 py-2 pr-2 pl-5 text-accent-foreground ring-1 ring-white/15 backdrop-blur-md transition-shadow duration-500',
+          'leaf-md mx-auto flex max-w-5xl items-center justify-between gap-4 bg-accent/95 py-2 pr-2 pl-5 text-accent-foreground ring-1 ring-white/15 backdrop-blur-md transition-shadow duration-500',
           scrolled && 'shadow-[0_12px_40px_-12px_rgba(62,46,88,0.55)]',
         )}
       >
@@ -52,7 +52,7 @@ export function StickyNav() {
                   href={l.href}
                   aria-current={active === l.href ? 'true' : undefined}
                   className={cn(
-                    'relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-white/15',
+                    'leaf-xs relative px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-white/15',
                     active === l.href && 'bg-white/20',
                   )}
                 >
@@ -65,7 +65,7 @@ export function StickyNav() {
         <div className="flex items-center gap-1.5">
           <a
             href="#contact"
-            className="rounded-full bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-plum-ink shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
+            className="leaf-sm bg-white px-4 py-2 text-sm font-semibold whitespace-nowrap text-plum-ink shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95"
           >
             Book a free session
           </a>
@@ -90,7 +90,7 @@ export function StickyNav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-5xl rounded-3xl bg-card p-3 shadow-xl ring-1 ring-border lg:hidden"
+            className="leaf mx-auto mt-2 max-w-5xl bg-card p-3 shadow-xl ring-1 ring-border lg:hidden"
           >
             <ul className="grid gap-1">
               {navLinks.map((l) => (
@@ -99,7 +99,7 @@ export function StickyNav() {
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'block rounded-2xl px-4 py-3 font-semibold hover:bg-secondary',
+                      'leaf-sm block px-4 py-3 font-semibold hover:bg-secondary',
                       active === l.href && 'bg-secondary text-primary',
                     )}
                   >

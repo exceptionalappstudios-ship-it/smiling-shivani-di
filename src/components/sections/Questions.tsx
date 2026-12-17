@@ -1,7 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { faqs, whatsappLink } from '@/content/site'
 import { Reveal } from '@/components/motion/Reveal'
-import { Container } from './Section'
+import { Container, SmileMark } from './Section'
 
 export function Questions() {
   return (
@@ -9,6 +9,7 @@ export function Questions() {
       <Container className="grid gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
         <Reveal>
           <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">Common questions</h2>
+          <SmileMark className="mt-3" />
           <p className="mt-4 text-lg text-muted-foreground">
             Anything else? Message Shivani on{' '}
             <a

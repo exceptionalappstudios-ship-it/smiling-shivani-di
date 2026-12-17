@@ -38,7 +38,7 @@ export const impact = [
   { value: '150+', label: 'Art of Living programs taught' },
   { value: '5,000+', label: 'participants' },
   { value: '1,000+', label: 'motivational seminars' },
-  { value: '7,000+', label: 'lives touched' },
+  { value: '10,000+', label: 'lives touched' },
 ]
 
 export type ProgramGroup = {

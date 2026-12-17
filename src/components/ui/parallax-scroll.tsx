@@ -27,20 +27,22 @@ function Tile({
   image,
   style,
   imageClassName,
+  tileClassName,
 }: {
   image: ParallaxImage
   style?: { y: MotionValue<number>; x: MotionValue<number>; rotateZ: MotionValue<number> }
   imageClassName?: string
+  tileClassName?: string
 }) {
   return (
-    <motion.figure style={style} className="relative m-0 overflow-hidden rounded-2xl">
+    <motion.figure style={style} className={cn('relative m-0 overflow-hidden rounded-2xl', tileClassName)}>
       <img
         src={image.src}
         alt={image.alt}
         loading="lazy"
         width={400}
         height={400}
-        className={cn('!m-0 h-80 w-full rounded-2xl object-cover object-left-top !p-0', imageClassName)}
+        className={cn('!m-0 h-80 w-full object-cover object-left-top !p-0', imageClassName)}
         style={image.position ? { objectPosition: image.position } : undefined}
       />
       {image.caption && (
@@ -56,12 +58,18 @@ export const ParallaxScrollSecond = ({
   images,
   className,
   imageClassName,
+  tileClassName,
+  gridClassName,
   contained = false,
   strength = { y: 200, x: 200, rotate: 20 },
 }: {
   images: ParallaxImage[]
   className?: string
   imageClassName?: string
+  /** Classes for each tile (e.g. a custom corner shape). */
+  tileClassName?: string
+  /** Classes for the inner grid (width, padding). */
+  gridClassName?: string
   /** true: the original fixed-height box that scrolls on its own. false (default): follows the page scroll. */
   contained?: boolean
   /** How far the outer columns travel (px) and turn (degrees) over the scroll. */
@@ -75,7 +83,7 @@ export const ParallaxScrollSecond = ({
   const { scrollYProgress } = useScroll(
     contained
       ? { container: ref, offset: ['start start', 'end start'] }
-      : { target: ref, offset: ['start end', 'end start'] }
+      : { target: ref, offset: ['start end', 'end start'] },
   )
 
   const translateYFirst = useTransform(scrollYProgress, [0, 1], [0, -strength.y])
@@ -97,20 +105,26 @@ export const ParallaxScrollSecond = ({
       ref={ref}
       className={cn('w-full items-start', contained ? 'h-[40rem] overflow-y-auto' : 'overflow-x-clip', className)}
     >
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 px-10 py-40 md:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={cn(
+          'mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 px-10 py-40 md:grid-cols-2 lg:grid-cols-3',
+          gridClassName,
+        )}
+      >
         <div className="grid gap-10">
           {firstPart.map((el, idx) => (
             <Tile
               key={'grid-1' + idx}
               image={el}
               imageClassName={imageClassName}
+              tileClassName={tileClassName}
               style={animate ? { y: translateYFirst, x: translateXFirst, rotateZ: rotateXFirst } : undefined}
             />
           ))}
         </div>
         <div className="grid gap-10">
           {secondPart.map((el, idx) => (
-            <Tile key={'grid-2' + idx} image={el} imageClassName={imageClassName} />
+            <Tile key={'grid-2' + idx} image={el} imageClassName={imageClassName} tileClassName={tileClassName} />
           ))}
         </div>
         <div className="grid gap-10">
@@ -119,6 +133,7 @@ export const ParallaxScrollSecond = ({
               key={'grid-3' + idx}
               image={el}
               imageClassName={imageClassName}
+              tileClassName={tileClassName}
               style={animate ? { y: translateYThird, x: translateXThird, rotateZ: rotateXThird } : undefined}
             />
           ))}

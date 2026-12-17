@@ -6,13 +6,13 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { allPrograms, contact, whatsappLink } from '@/content/site'
-import { Container } from './Section'
+import { Container, SmileMark } from './Section'
 
 const whoOptions = ['An adult looking for myself', 'A student', 'A parent', 'A teacher', 'School, college or company']
 const programOptions = ['Not sure yet', ...allPrograms, 'A seminar or talk']
 
 const selectClass =
-  'h-11 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
+  'leaf-xs h-11 w-full border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
 
 export function Contact({ program, onProgramChange }: { program: string; onProgramChange: (p: string) => void }) {
   const [name, setName] = useState('')
@@ -56,6 +56,7 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
           <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             Book your free half-hour session
           </h2>
+          <SmileMark className="mt-3" />
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Tell Shivani a little about yourself. The form opens WhatsApp with your message ready to send. Nothing is
             stored on this website.
@@ -86,7 +87,7 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 rounded-[2rem] bg-card p-6 shadow-[0_30px_60px_-40px_rgba(62,46,88,0.5)] ring-1 ring-border md:p-8"
+            className="leaf space-y-5 bg-card p-6 shadow-[0_30px_60px_-40px_rgba(62,46,88,0.5)] ring-1 ring-border md:p-8"
           >
             <div className="space-y-2">
               <Label htmlFor="f-name">Your name</Label>
@@ -99,7 +100,7 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
                 onChange={(e) => setName(e.target.value)}
                 aria-invalid={nameError || undefined}
                 aria-describedby={nameError ? 'f-name-error' : undefined}
-                className="h-11 text-base"
+                className="leaf-xs h-11 text-base"
               />
               {nameError && (
                 <p id="f-name-error" className="text-sm text-destructive">
@@ -138,12 +139,12 @@ export function Contact({ program, onProgramChange }: { program: string; onProgr
                 maxLength={600}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="text-base"
+                className="leaf-xs text-base"
               />
             </div>
             <Button
               type="submit"
-              className="h-12 w-full rounded-full px-6 text-base transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
+              className="leaf-sm h-12 w-full px-6 text-base transition-transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
               {sent ? (
                 <>

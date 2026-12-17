@@ -1,7 +1,7 @@
 import { Reveal } from '@/components/motion/Reveal'
 import { images } from '@/content/site'
 import { Parallax } from './Parallax'
-import { Container } from './Section'
+import { Container, SmileMark } from './Section'
 
 const credentials = [
   'Art of Living faculty since 2012',
@@ -22,7 +22,7 @@ export function About() {
             loading="lazy"
             className="aspect-[4/5] w-full rounded-t-full rounded-b-[2.5rem] object-cover shadow-[0_30px_60px_-30px_rgba(62,46,88,0.5)]"
           />
-          <div className="animate-float absolute -bottom-5 -left-3 rounded-2xl bg-card px-5 py-3 shadow-lg ring-1 ring-border md:-left-8">
+          <div className="leaf-sm animate-float absolute -bottom-5 -left-3 bg-card px-5 py-3 shadow-lg ring-1 ring-border md:-left-8">
             <p className="font-heading text-3xl leading-none text-primary">2012</p>
             <p className="mt-1 text-xs font-semibold text-muted-foreground">Teaching since</p>
           </div>
@@ -31,6 +31,7 @@ export function About() {
           <h2 className="text-[2rem] leading-[1.05] font-medium tracking-tight md:text-[2.9rem]">
             An architect who found her calling in teaching people to breathe, smile and grow
           </h2>
+          <SmileMark className="mt-3" />
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
             <p>
               Shivani is an architect by qualification. She became Art of Living faculty at a young age and has spent
@@ -44,7 +45,7 @@ export function About() {
           </div>
           <ul className="mt-8 flex flex-wrap gap-2">
             {credentials.map((c) => (
-              <li key={c} className="rounded-full bg-secondary px-4 py-2 text-sm text-secondary-foreground">
+              <li key={c} className="leaf-xs bg-secondary px-4 py-2 text-sm text-secondary-foreground">
                 {c}
               </li>
             ))}

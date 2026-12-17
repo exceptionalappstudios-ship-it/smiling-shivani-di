@@ -12,7 +12,7 @@ export function Moments() {
       {/* Phones: a swipeable strip */}
       <ul className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-8 pb-10 md:hidden">
         {moments.map((m) => (
-          <li key={m.src} className="relative w-[78%] shrink-0 snap-center overflow-hidden rounded-3xl">
+          <li key={m.src} className="leaf relative w-[78%] shrink-0 snap-center overflow-hidden">
             <img
               src={m.src}
               alt={m.alt}
@@ -32,8 +32,10 @@ export function Moments() {
         <ParallaxScrollSecond
           images={moments}
           imageClassName="object-center"
-          strength={{ y: 160, x: 80, rotate: 6 }}
-          className="-mt-28"
+          tileClassName="leaf"
+          gridClassName="max-w-[86rem] px-8 py-0 md:px-12"
+          strength={{ y: 140, x: 0, rotate: 0 }}
+          className="pb-20"
         />
       </div>
     </section>

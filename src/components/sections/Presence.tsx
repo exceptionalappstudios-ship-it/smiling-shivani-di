@@ -23,12 +23,9 @@ const rows = [all.filter((_, i) => i % 2 === 0), all.filter((_, i) => i % 2 === 
 
 function Card({ name, logo, dark, group }: Item) {
   return (
-    <li className="flex w-56 shrink-0 flex-col items-center gap-3 rounded-3xl bg-card px-5 pt-5 pb-4 ring-1 ring-border md:w-64">
+    <li className="leaf flex w-56 shrink-0 flex-col items-center gap-3 bg-card px-5 pt-5 pb-4 ring-1 ring-border md:w-64">
       <div
-        className={cn(
-          'flex h-20 w-full items-center justify-center rounded-2xl px-4',
-          dark ? 'bg-[#1B2B4B]' : 'bg-white'
-        )}
+        className={cn('leaf-sm flex h-20 w-full items-center justify-center px-4', dark ? 'bg-[#1B2B4B]' : 'bg-white')}
       >
         {logo ? (
           <img src={logo} alt="" loading="lazy" className="h-14 w-auto max-w-full object-contain" />
@@ -36,7 +33,7 @@ function Card({ name, logo, dark, group }: Item) {
           <span
             className={cn(
               'flex size-14 items-center justify-center rounded-full font-heading text-xl font-medium',
-              groupColor[group].badge
+              groupColor[group].badge,
             )}
           >
             {initials(name)}
@@ -56,8 +53,8 @@ export function Presence() {
     <section id="presence" className="scroll-mt-20 overflow-hidden py-20 md:py-32">
       <Container>
         <SectionHead title="Where Shivani has taught">
-          Seminars, workshops and programs at more than 20 schools, universities, companies and public institutions,
-          in India and abroad.
+          Seminars, workshops and programs at more than 20 schools, universities, companies and public institutions, in
+          India and abroad.
         </SectionHead>
         <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground" aria-label="Key">
           {presence.map((g) => (

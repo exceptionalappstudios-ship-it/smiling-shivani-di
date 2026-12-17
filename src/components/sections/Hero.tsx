@@ -87,8 +87,7 @@ export function Hero() {
       <div
         ref={stageRef}
         className={
-          (still ? 'relative min-h-svh' : 'sticky top-0 h-svh overflow-hidden') +
-          ' hero-stage flex items-center'
+          (still ? 'relative min-h-svh' : 'sticky top-0 h-svh overflow-hidden') + ' hero-stage flex items-center'
         }
       >
         <div className="mx-auto grid w-full max-w-[86rem] items-center justify-items-center gap-6 px-6 pt-28 pb-8 sm:px-8 md:px-12 lg:grid-cols-[auto_1fr] lg:justify-items-start lg:gap-20 lg:pt-20 [@media(max-height:700px)]:pt-24">
@@ -144,13 +143,13 @@ export function Hero() {
               <div className="mt-6 flex items-center justify-center gap-2.5 sm:mt-7 sm:gap-3 lg:justify-start">
                 <a
                   href="#contact"
-                  className="rounded-full bg-primary px-5 py-3.5 font-semibold whitespace-nowrap text-primary-foreground sm:px-7 shadow-[0_12px_30px_-12px_rgba(94,71,133,0.8)] transition-transform hover:-translate-y-0.5 active:scale-95"
+                  className="leaf-sm bg-primary px-5 py-3.5 font-semibold whitespace-nowrap text-primary-foreground sm:px-7 shadow-[0_12px_30px_-12px_rgba(94,71,133,0.8)] transition-transform hover:-translate-y-0.5 active:scale-95"
                 >
                   Connect with me
                 </a>
                 <a
                   href="#programs"
-                  className="rounded-full px-5 py-3.5 font-semibold whitespace-nowrap text-primary ring-1 sm:px-6 ring-primary/40 transition-colors hover:bg-secondary"
+                  className="leaf-sm px-5 py-3.5 font-semibold whitespace-nowrap text-primary ring-1 sm:px-6 ring-primary/40 transition-colors hover:bg-secondary"
                 >
                   See programs
                 </a>

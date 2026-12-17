@@ -171,6 +171,13 @@
 @media (min-width: 1280px) { .hero-stage { --d: 27rem; } }
 @media (min-width: 1024px) and (max-height: 780px) { .hero-stage { --d: 21rem; } }
 
+/* Leaf shape: the site's corner style. Curved top-left and bottom-right, nearly square elsewhere,
+   like a petal or leaf. Use instead of uniform rounded corners. */
+.leaf { border-radius: 2.5rem 0.25rem 2.5rem 0.25rem; }
+.leaf-md { border-radius: 1.5rem 0.2rem 1.5rem 0.2rem; }
+.leaf-sm { border-radius: 1rem 0.15rem 1rem 0.15rem; }
+.leaf-xs { border-radius: 0.7rem 0.1rem 0.7rem 0.1rem; }
+
 @keyframes breathe {
   0%, 100% { scale: 1; }
   50% { scale: 1.045; }
