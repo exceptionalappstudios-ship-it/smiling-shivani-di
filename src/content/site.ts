@@ -96,18 +96,18 @@ export const presence = [
   },
 ]
 
-// Gallery order matters: the grid is built for wide, tall, normal, normal, tall, wide, normal, normal.
-// CONFIRM captions with Shivani.
+// Gallery for the parallax grid: split into three columns in this order (3 / 3 / 2).
+// The outer columns drift on scroll; the middle one stays still. CONFIRM captions with Shivani.
 export const moments = [
-  { src: img('moment-parul-meditation.webp'), alt: 'Hundreds of students meditating on a field at sunrise, facing a stage at Parul University', caption: 'Group meditation at Parul University', span: 'wide' },
-  { src: img('moment-painted-hands.webp'), alt: 'Shivani laughing and holding up hands covered in red paint', caption: 'Hands-on fun during a program', span: 'tall' },
-  { src: img('moment-classroom.webp'), alt: 'Shivani speaking to a full classroom of college students', caption: 'Session with college students', span: 'normal' },
-  { src: img('moment-auditorium.webp'), alt: 'Shivani on stage in an auditorium, with meditation music on the screen behind her', caption: 'Guided meditation for students', span: 'normal' },
-  { src: img('moment-rooftop-1.webp'), alt: 'Participants at an outdoor rooftop workshop following an exercise led by Shivani', caption: 'Outdoor workshop', span: 'tall' },
-  { src: img('moment-satsang-hall.webp'), alt: 'Shivani dressed in white, speaking with a microphone in front of a portrait of Gurudev framed in marigolds', caption: 'Leading a session', span: 'wide', position: '50% 78%' },
-  { src: img('moment-group.webp'), alt: 'Shivani with a large group of young participants after a program', caption: 'With participants after a program', span: 'normal' },
-  { src: img('moment-rooftop-2.webp'), alt: 'Shivani speaking to participants seated around tables at a rooftop workshop', caption: 'Workshop in progress', span: 'normal' },
-] as const
+  { src: img('moment-parul-meditation.webp'), alt: 'Hundreds of students meditating on a field at sunrise, facing a stage at Parul University', caption: 'Group meditation at Parul University' },
+  { src: img('moment-classroom.webp'), alt: 'Shivani speaking to a full classroom of college students', caption: 'Session with college students' },
+  { src: img('moment-rooftop-2.webp'), alt: 'Shivani speaking to participants seated around tables at a rooftop workshop', caption: 'Workshop in progress' },
+  { src: img('moment-painted-hands.webp'), alt: 'Shivani laughing and holding up hands covered in red paint', caption: 'Hands-on fun during a program', position: '50% 30%' },
+  { src: img('moment-satsang-hall.webp'), alt: 'Shivani dressed in white, speaking with a microphone in front of a portrait of Gurudev framed in marigolds', caption: 'Leading a session', position: '50% 75%' },
+  { src: img('moment-auditorium.webp'), alt: 'Shivani on stage in an auditorium, with meditation music on the screen behind her', caption: 'Guided meditation for students' },
+  { src: img('moment-rooftop-1.webp'), alt: 'Participants at an outdoor rooftop workshop following an exercise led by Shivani', caption: 'Outdoor workshop' },
+  { src: img('moment-group.webp'), alt: 'Shivani with a large group of young participants after a program', caption: 'With participants after a program' },
+]
 
 export const faqs = [
   {
