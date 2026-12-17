@@ -66,17 +66,17 @@ export function Hero() {
   const portraitScale = useTransform(p, [0, 0.55], [geo.scale, 1])
 
   // Ring of text around the portrait: fades and widens away.
-  const ringOpacity = useTransform(p, [0, 0.3], [1, 0])
-  const ringScale = useTransform(p, [0, 0.3], [1, 1.25])
+  const ringOpacity = useTransform(p, [0, 0.12], [1, 0])
+  const ringScale = useTransform(p, [0, 0.12], [1, 1.2])
 
   // The ring becomes a smile: a marigold curve draws itself under the portrait and the words
   // "Spreading smiles" slide along it. The words then fade as the headline takes over; the
   // smile curve stays as the hero's signature mark.
-  const smileDraw = useTransform(p, [0.04, 0.24], [0, 1])
-  const smileOpacity = useTransform(p, [0.03, 0.06], [0, 1])
-  const dimples = useTransform(p, [0.2, 0.27], [0, 1])
-  const smileTextOpacity = useTransform(p, [0.06, 0.16, 0.3, 0.42], [0, 1, 1, 0])
-  const smileTextOffset = useTransform(p, [0.06, 0.26], ['8%', '50%'])
+  const smileDraw = useTransform(p, [0.13, 0.3], [0, 1])
+  const smileOpacity = useTransform(p, [0.12, 0.14], [0, 1])
+  const dimples = useTransform(p, [0.27, 0.33], [0, 1])
+  const smileTextOpacity = useTransform(p, [0.16, 0.24, 0.34, 0.42], [0, 1, 1, 0])
+  const smileTextOffset = useTransform(p, [0.16, 0.32], ['10%', '50%'])
 
   // Headline: rises from the smile and lands in place.
   const headX = useTransform(p, [0.3, 0.66], [geo.hx, 0])
@@ -165,28 +165,28 @@ export function Hero() {
                     />
                   </mask>
                 </defs>
-                <path id="smile-text-path" d="M92,380 Q250,556 408,380" fill="none" />
+                <path id="smile-text-path" d="M104,470 Q250,620 396,470" fill="none" />
                 <motion.g style={{ opacity: smileOpacity }}>
                   {/* Crescent: full in the middle, tapering to fine points */}
                   <path
-                    d="M62,392 Q250,618 438,392 Q250,566 62,392 Z"
+                    d="M62,392 Q250,606 438,392 Q250,584 62,392 Z"
                     fill="url(#smile-grad)"
                     stroke="url(#smile-grad)"
-                    strokeWidth="5"
+                    strokeWidth="2.5"
                     strokeLinejoin="round"
                     mask="url(#smile-mask)"
                   />
                   {/* Dimples */}
                   <motion.g style={{ opacity: dimples, scale: dimples }} className="origin-center [transform-box:fill-box]">
-                    <path d="M46,364 Q66,384 62,414" fill="none" stroke="#F2A93B" strokeWidth="9" strokeLinecap="round" />
+                    <path d="M46,364 Q66,384 62,414" fill="none" stroke="#F2A93B" strokeWidth="7" strokeLinecap="round" />
                   </motion.g>
                   <motion.g style={{ opacity: dimples, scale: dimples }} className="origin-center [transform-box:fill-box]">
-                    <path d="M454,364 Q434,384 438,414" fill="none" stroke="#E46F6A" strokeWidth="9" strokeLinecap="round" />
+                    <path d="M454,364 Q434,384 438,414" fill="none" stroke="#E46F6A" strokeWidth="7" strokeLinecap="round" />
                   </motion.g>
                 </motion.g>
                 <motion.text
                   className="fill-plum-ink font-heading"
-                  fontSize="30"
+                  fontSize="27"
                   letterSpacing="1.5"
                   textAnchor="middle"
                   style={{ opacity: smileTextOpacity }}
