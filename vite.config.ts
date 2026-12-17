@@ -8,7 +8,7 @@ import { defineConfig, type Plugin } from 'vite'
 const csp = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self'",
+  "style-src 'self' 'unsafe-inline'", // the gallery component writes its keyframes in a <style> tag
   "font-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",

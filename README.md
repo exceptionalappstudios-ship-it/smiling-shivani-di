@@ -58,4 +58,9 @@ file and a `logo` entry in `presence` (`src/content/site.ts`) to replace one. Do
 
 - The contact form does not send or store anything. It opens WhatsApp with the message pre-filled.
 - `lucide-react` is pinned to `0.577.0`: version 1 removed the brand icons (Instagram, Facebook, X) used in the hero.
-- `src/components/demo/minimalist-hero-demo.tsx` is the component's original demo, kept for reference only.
+- The gallery uses `TiltedGridHero` from 21st.dev (`src/components/ui/tilted-grid-hero.tsx`). It writes its keyframes in a
+  `<style>` tag, so the Content-Security-Policy allows inline styles (`style-src 'self' 'unsafe-inline'`); scripts stay `'self'` only.
+- Gallery photos carry a soft lavender tint. To add one, tint it the same way (slightly less saturation, a ~12% wash of
+  `#EADCF3`, a touch brighter) so the row stays consistent.
+- `MinimalistHero` and `ParallaxScrollSecond` remain in `src/components/ui` (with demos in `src/components/demo`) but are
+  no longer used on the page.

@@ -1,43 +1,33 @@
-import { ParallaxScrollSecond } from '@/components/ui/parallax-scroll'
+import { TiltedGridHero } from '@/components/ui/tilted-grid-hero'
 import { moments } from '@/content/site'
 import { Container, SectionHead } from './Section'
 
+// Gallery: one row of Shivani's program photos streams around a gentle curve (21st.dev Tilted
+// Grid Hero). The moving band is decorative, so the photos are also listed for screen readers.
 export function Moments() {
   return (
-    <section id="moments" className="scroll-mt-20 pb-8 md:pb-12">
+    <section id="moments" className="scroll-mt-20 pt-20 pb-10 md:pt-32 md:pb-16">
       <Container>
         <SectionHead title="Moments from the programs" />
       </Container>
-
-      {/* Phones: a swipeable strip */}
-      <ul className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-8 pb-10 md:hidden">
+      <ul className="sr-only">
         {moments.map((m) => (
-          <li key={m.src} className="leaf relative w-[78%] shrink-0 snap-center overflow-hidden">
-            <img
-              src={m.src}
-              alt={m.alt}
-              loading="lazy"
-              className="h-80 w-full object-cover"
-              style={'position' in m && m.position ? { objectPosition: m.position } : undefined}
-            />
-            <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pt-10 pb-3 text-sm font-semibold text-white">
-              {m.caption}
-            </p>
+          <li key={m.src}>
+            {m.caption}: {m.alt}
           </li>
         ))}
       </ul>
-
-      {/* Larger screens: the parallax grid */}
-      <div className="hidden md:block">
-        <ParallaxScrollSecond
-          images={moments}
-          imageClassName="object-center"
-          tileClassName="leaf"
-          gridClassName="max-w-[86rem] px-8 py-0 md:px-12"
-          strength={{ y: 140, x: 0, rotate: 0 }}
-          className="pb-20"
-        />
-      </div>
+      <TiltedGridHero
+        images={moments.map((m) => ({ src: m.src, alt: m.alt }))}
+        aspectRatio={4 / 3}
+        tileHeight={46}
+        gap={8}
+        axis={50}
+        curve={70}
+        fade={10}
+        speed={3.5}
+        className="-mt-4 h-[360px] w-full sm:h-[440px] md:-mt-8 md:h-[560px]"
+      />
     </section>
   )
 }
