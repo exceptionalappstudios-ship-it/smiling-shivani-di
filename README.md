@@ -37,6 +37,12 @@ Keeping third-party UI pieces such as `minimalist-hero.tsx` in the same folder m
 - [ ] Add a testimonials section once there are real, named testimonials (with permission).
 - [ ] Copy `public/_headers` into the host's header settings if the host does not read `_headers`.
 
+## Deploying
+
+Every push to the main development branch runs `.github/workflows/deploy-pages.yml`, which builds the site and
+publishes `dist/` to the `gh-pages` branch. In **Settings → Pages**, set *Deploy from a branch* → `gh-pages` → `/ (root)`.
+Live at https://exceptionalappstudios-ship-it.github.io/smiling-shivani-di/
+
 ## Photos
 
 All photos are Shivani's own, in `public/images/` as WebP. The hero image (`shivani-hero.webp`) is a background-removed
